@@ -38,5 +38,5 @@ Owner to-do outside the app: an earlier Auth check showed public sign-up enabled
 ## Current master specification (2026-12-18)
 The uploaded complete-commerce Phase 0–15 specification supersedes earlier phase numbering; preserve and reuse existing work.
 - [x] Phase 0 code audit, reference review, proposed integrated architecture, 54 tests, TypeScript and fresh signed-out browser checks. Report delivered as ANDRESSCO-phase-0-audit.md in Files. No application or database changes.
-- [ ] Phase 0 live Supabase/Auth/Storage audit: blocked by connected read-query tool approval preference. Requires read-only inspection to be allowed or a redacted owner export; no bypass.
+- [ ] Phase 0 live Supabase/Auth/Storage audit: owner authorized read-only inspection and later normal non-destructive development on 2026-12-18; the connected read-query tool still refuses execution because its approval preference disables it. Await tool permission change or a redacted owner export; no bypass. A scoped database audit report documents saved-schema findings and unverified live permissions/MFA. No database changes before the audit is presented.
 - [ ] Phase 1 implementation and subsequent master phases: await audit/architecture review and completion of live inspection. No new phases started.
