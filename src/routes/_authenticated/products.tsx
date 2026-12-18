@@ -115,8 +115,8 @@ export const Route = createFileRoute("/_authenticated/products")({
 function ProductsError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Products could not be loaded</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Products could not be loaded</h2>
       <p className="mt-2 break-words text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>
@@ -165,7 +165,7 @@ function ProductImage({ product, size = "md" }: { product: CatalogProduct; size?
       src={product.image_url}
       alt={product.image_alt ?? product.name}
       className={cn(
-        "shrink-0 rounded-xl border bg-muted object-cover",
+        "shrink-0 rounded-md border bg-muted object-cover",
         size === "lg" ? "size-16" : "size-11",
       )}
       loading="lazy"
@@ -173,7 +173,7 @@ function ProductImage({ product, size = "md" }: { product: CatalogProduct; size?
   ) : (
     <span
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-xl border bg-muted text-muted-foreground",
+        "flex shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground",
         size === "lg" ? "size-16" : "size-11",
       )}
     >
@@ -369,7 +369,7 @@ function ProductsPage() {
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Catalog</p>
-          <h2 className="mt-1 font-display text-3xl">
+          <h2 className="mt-1 font-heading text-3xl">
             Products<span className="text-primary">.</span>
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -398,7 +398,7 @@ function ProductsPage() {
         className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6"
       >
         {statCards.map((stat) => (
-          <div key={stat.label} className="glass rounded-2xl p-4">
+          <div key={stat.label} className="panel rounded-lg p-4">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
               <span
@@ -418,7 +418,7 @@ function ProductsPage() {
         ))}
       </section>
 
-      <section className="glass rounded-2xl p-3 sm:p-4" aria-label="Product filters">
+      <section className="panel rounded-lg p-3 sm:p-4" aria-label="Product filters">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-[160px_150px_140px_140px_150px_160px_minmax(200px,1fr)]">
           <Select
             value={filters.category}
@@ -543,13 +543,13 @@ function ProductsPage() {
         )}
       </section>
 
-      <section className="glass overflow-hidden rounded-2xl">
+      <section className="panel overflow-hidden rounded-lg">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
               Product list
             </p>
-            <h3 className="mt-0.5 font-display text-lg">
+            <h3 className="mt-0.5 font-heading text-lg">
               {count.toLocaleString("en-BD")} matching products
             </h3>
           </div>
@@ -657,10 +657,10 @@ function ProductsPage() {
           </div>
         ) : products.length === 0 ? (
           <div className="flex flex-col items-center px-5 py-14 text-center">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <span className="flex size-14 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <PackageOpen className="size-7" />
             </span>
-            <h3 className="mt-4 font-display text-xl">
+            <h3 className="mt-4 font-heading text-xl">
               {hasFilters ? "No products match" : "Your catalog is ready"}
             </h3>
             <p className="mt-1 max-w-md text-sm text-muted-foreground">

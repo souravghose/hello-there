@@ -37,8 +37,8 @@ export const Route = createFileRoute("/_authenticated/products_/$productId")({
   component: ProductDetailsPage,
   errorComponent: ProductDetailsError,
   notFoundComponent: () => (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Product not found</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Product not found</h2>
       <Button asChild className="mt-4" variant="outline">
         <Link to="/products">Back to products</Link>
       </Button>
@@ -49,8 +49,8 @@ export const Route = createFileRoute("/_authenticated/products_/$productId")({
 function ProductDetailsError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">The product could not be loaded</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">The product could not be loaded</h2>
       <p className="mt-2 break-words text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>
@@ -91,17 +91,17 @@ function ProductDetailsPage() {
         </Button>
       </div>
 
-      <section className="glass overflow-hidden rounded-3xl">
+      <section className="panel overflow-hidden rounded-lg">
         <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="bg-muted/35 p-4 sm:p-6">
             {primaryImage ? (
               <img
                 src={primaryImage.url}
                 alt={primaryImage.alt_text ?? product.name}
-                className="aspect-square w-full rounded-2xl border bg-card object-cover"
+                className="aspect-square w-full rounded-lg border bg-card object-cover"
               />
             ) : (
-              <div className="flex aspect-square w-full flex-col items-center justify-center rounded-2xl border border-dashed text-muted-foreground">
+              <div className="flex aspect-square w-full flex-col items-center justify-center rounded-lg border border-dashed text-muted-foreground">
                 <Package className="size-10" />
                 <p className="mt-3 text-sm">No product image</p>
               </div>
@@ -113,7 +113,7 @@ function ProductDetailsPage() {
                     key={image.id}
                     src={image.url}
                     alt={image.alt_text ?? product.name}
-                    className="aspect-square w-full rounded-xl border bg-card object-cover"
+                    className="aspect-square w-full rounded-md border bg-card object-cover"
                   />
                 ))}
               </div>
@@ -141,7 +141,7 @@ function ProductDetailsPage() {
                 </Badge>
               )}
             </div>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl">{product.name}</h2>
+            <h2 className="mt-4 font-heading text-3xl sm:text-4xl">{product.name}</h2>
             <p className="mt-2 break-all text-sm text-muted-foreground">/{product.slug}</p>
             <div className="mt-5 flex flex-wrap items-baseline gap-3">
               <span className="text-2xl font-semibold">
@@ -195,8 +195,8 @@ function ProductDetailsPage() {
       </section>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="glass rounded-2xl p-5 sm:p-6">
-          <h3 className="font-display text-xl">Description</h3>
+        <section className="panel rounded-lg p-5 sm:p-6">
+          <h3 className="font-heading text-xl">Description</h3>
           <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
             {product.description || "No full description has been added."}
           </p>
@@ -213,13 +213,13 @@ function ProductDetailsPage() {
           )}
         </section>
 
-        <section className="glass rounded-2xl p-5 sm:p-6">
-          <h3 className="font-display text-xl">Variants & inventory</h3>
+        <section className="panel rounded-lg p-5 sm:p-6">
+          <h3 className="font-heading text-xl">Variants & inventory</h3>
           <ul className="mt-4 space-y-3">
             {product.variants.map((variant) => (
               <li
                 key={variant.id}
-                className={cn("rounded-xl border p-4", !variant.is_active && "opacity-65")}
+                className={cn("rounded-md border p-4", !variant.is_active && "opacity-65")}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>

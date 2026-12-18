@@ -100,8 +100,8 @@ export const Route = createFileRoute("/_authenticated/brands")({
 function BrandsError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Brands could not be loaded</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Brands could not be loaded</h2>
       <p className="mt-2 break-words text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>
@@ -127,14 +127,14 @@ function BrandLogo({ brand, large = false }: { brand: BrandRecord; large?: boole
       height={large ? 96 : 48}
       loading="lazy"
       className={cn(
-        "shrink-0 rounded-xl border bg-card object-contain p-1.5",
+        "shrink-0 rounded-md border bg-card object-contain p-1.5",
         large ? "size-20" : "size-11",
       )}
     />
   ) : (
     <span
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-xl border bg-primary/5 font-display text-primary",
+        "flex shrink-0 items-center justify-center rounded-md border bg-primary/5 font-heading text-primary",
         large ? "size-20 text-2xl" : "size-11 text-sm",
       )}
     >
@@ -366,7 +366,7 @@ function BrandsPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Catalog identity
           </p>
-          <h2 className="mt-1 font-display text-3xl">
+          <h2 className="mt-1 font-heading text-3xl">
             Brands<span className="text-primary">.</span>
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -385,7 +385,7 @@ function BrandsPage() {
         className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"
       >
         {statCards.map((stat) => (
-          <div key={stat.label} className="glass rounded-2xl p-4">
+          <div key={stat.label} className="panel rounded-lg p-4">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -401,7 +401,7 @@ function BrandsPage() {
       </section>
 
       {topBrands.length > 0 && (
-        <section className="glass rounded-2xl p-4 sm:p-5" aria-label="Brand product coverage">
+        <section className="panel rounded-lg p-4 sm:p-5" aria-label="Brand product coverage">
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
             Brand coverage
           </p>
@@ -411,7 +411,7 @@ function BrandsPage() {
                 key={brand.id}
                 to="/brands/$brandId"
                 params={{ brandId: brand.id }}
-                className="flex items-center gap-3 rounded-xl border p-3 transition-colors hover:bg-muted/30"
+                className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-muted/30"
               >
                 <BrandLogo brand={brand} />
                 <span className="min-w-0">
@@ -426,7 +426,7 @@ function BrandsPage() {
         </section>
       )}
 
-      <section className="glass rounded-2xl p-3 sm:p-4" aria-label="Brand filters">
+      <section className="panel rounded-lg p-3 sm:p-4" aria-label="Brand filters">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1fr)_180px_180px]">
           <div className="relative sm:col-span-2 lg:col-span-1">
             <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-muted-foreground" />
@@ -488,13 +488,13 @@ function BrandsPage() {
         )}
       </section>
 
-      <section className="glass overflow-hidden rounded-2xl">
+      <section className="panel overflow-hidden rounded-lg">
         <div className="flex items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
               Brand portfolio
             </p>
-            <h3 className="mt-0.5 font-display text-lg">{filtered.length} matching brands</h3>
+            <h3 className="mt-0.5 font-heading text-lg">{filtered.length} matching brands</h3>
           </div>
         </div>
 
@@ -567,10 +567,10 @@ function BrandsPage() {
 
         {visible.length === 0 ? (
           <div className="flex flex-col items-center px-5 py-14 text-center">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <span className="flex size-14 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Award className="size-7" />
             </span>
-            <h3 className="mt-4 font-display text-xl">
+            <h3 className="mt-4 font-heading text-xl">
               {hasFilters ? "No brands match" : "Add your first brand"}
             </h3>
             <p className="mt-1 max-w-md text-sm text-muted-foreground">

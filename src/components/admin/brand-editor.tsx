@@ -70,13 +70,13 @@ function EditorSection({
   children: ReactNode;
 }) {
   return (
-    <section className="glass rounded-2xl p-5 sm:p-6">
+    <section className="panel rounded-lg p-5 sm:p-6">
       <div className="mb-5 flex items-start gap-3">
         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
           {number}
         </span>
         <div>
-          <h3 className="font-display text-lg">{title}</h3>
+          <h3 className="font-heading text-lg">{title}</h3>
           <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
         </div>
       </div>
@@ -239,7 +239,7 @@ export function BrandEditor({
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Catalog identity
           </p>
-          <h2 className="mt-1 font-display text-3xl">{brand ? "Edit brand" : "Add brand"}</h2>
+          <h2 className="mt-1 font-heading text-3xl">{brand ? "Edit brand" : "Add brand"}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Manage the brand identity and its connection to your product catalog.
           </p>
@@ -330,7 +330,7 @@ export function BrandEditor({
               onChange={(event) => void chooseFile(event.target.files?.[0])}
             />
             {form.logo_url ? (
-              <div className="grid aspect-[16/8] place-items-center rounded-xl border bg-muted/30 p-8">
+              <div className="grid aspect-[16/8] place-items-center rounded-md border bg-muted/30 p-8">
                 <img
                   src={form.logo_url}
                   alt={`${form.name || "Brand"} logo preview`}
@@ -343,7 +343,7 @@ export function BrandEditor({
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="grid aspect-[16/8] w-full place-items-center rounded-xl border border-dashed bg-muted/20 text-muted-foreground"
+                className="grid aspect-[16/8] w-full place-items-center rounded-md border border-dashed bg-muted/20 text-muted-foreground"
               >
                 <span className="grid justify-items-center gap-2">
                   <ImagePlus className="size-7" />
@@ -426,7 +426,7 @@ export function BrandEditor({
             description="Control storefront visibility and ordering."
           >
             <div className="space-y-3">
-              <div className="flex items-center justify-between gap-4 rounded-xl border p-4">
+              <div className="flex items-center justify-between gap-4 rounded-md border p-4">
                 <div>
                   <Label htmlFor="brand-visible">Visible</Label>
                   <p className="mt-1 text-xs text-muted-foreground">
@@ -439,7 +439,7 @@ export function BrandEditor({
                   onCheckedChange={(value) => set("is_active", value)}
                 />
               </div>
-              <div className="flex items-center justify-between gap-4 rounded-xl border p-4">
+              <div className="flex items-center justify-between gap-4 rounded-md border p-4">
                 <div>
                   <Label htmlFor="brand-featured">Featured</Label>
                   <p className="mt-1 text-xs text-muted-foreground">

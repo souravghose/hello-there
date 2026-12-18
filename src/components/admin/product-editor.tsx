@@ -165,13 +165,13 @@ function EditorSection({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border bg-card/70 p-4 sm:p-5">
+    <section className="rounded-lg border bg-card/70 p-4 sm:p-5">
       <div className="mb-5 flex items-start gap-3">
         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
           {number}
         </span>
         <div>
-          <h3 className="font-display text-lg">{title}</h3>
+          <h3 className="font-heading text-lg">{title}</h3>
           <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
         </div>
       </div>
@@ -465,7 +465,7 @@ export function ProductEditor({
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Catalog</p>
-          <h2 className="mt-1 font-display text-3xl">
+          <h2 className="mt-1 font-heading text-3xl">
             {duplicate ? "Duplicate product" : editingExisting ? "Edit product" : "Add product"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -483,7 +483,7 @@ export function ProductEditor({
         {Object.keys(errors).length > 0 && (
           <div
             role="alert"
-            className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive"
+            className="rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive"
           >
             Please correct the highlighted fields before saving.
           </div>
@@ -691,7 +691,7 @@ export function ProductEditor({
             type="button"
             disabled={uploading}
             onClick={() => fileInput.current?.click()}
-            className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-primary/30 bg-primary/5 px-5 py-7 text-center transition-colors hover:bg-primary/10 disabled:opacity-60"
+            className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-primary/30 bg-primary/5 px-5 py-7 text-center transition-colors hover:bg-primary/10 disabled:opacity-60"
           >
             {uploading ? (
               <LoaderCircle className="size-6 animate-spin text-primary" />
@@ -713,7 +713,7 @@ export function ProductEditor({
             />
           )}
           {form.images.length === 0 ? (
-            <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-muted/50 py-5 text-sm text-muted-foreground">
+            <div className="mt-4 flex items-center justify-center gap-2 rounded-md bg-muted/50 py-5 text-sm text-muted-foreground">
               <ImageIcon className="size-4" /> No images added yet.
             </div>
           ) : (
@@ -721,7 +721,7 @@ export function ProductEditor({
               {form.images.map((image, index) => (
                 <li
                   key={`${image.url}-${index}`}
-                  className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 rounded-xl border p-3 sm:grid-cols-[88px_minmax(0,1fr)_auto]"
+                  className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 rounded-md border p-3 sm:grid-cols-[88px_minmax(0,1fr)_auto]"
                 >
                   <img
                     src={image.url}
@@ -835,7 +835,7 @@ export function ProductEditor({
             {form.variants.map((variant, index) => (
               <div
                 key={variant.id ?? `new-${index}`}
-                className={cn("rounded-xl border p-4", !variant.is_active && "opacity-70")}
+                className={cn("rounded-md border p-4", !variant.is_active && "opacity-70")}
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div>

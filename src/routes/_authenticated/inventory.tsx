@@ -101,8 +101,8 @@ export const Route = createFileRoute("/_authenticated/inventory")({
 function InventoryError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Inventory could not be loaded</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Inventory could not be loaded</h2>
       <p className="mt-2 break-words text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>
@@ -235,7 +235,7 @@ function InventoryPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Stock control
           </p>
-          <h2 className="mt-1 font-display text-3xl">
+          <h2 className="mt-1 font-heading text-3xl">
             Inventory<span className="text-primary">.</span>
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -253,7 +253,7 @@ function InventoryPage() {
         className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6"
       >
         {statCards.map((stat) => (
-          <div key={stat.label} className="glass rounded-2xl p-4">
+          <div key={stat.label} className="panel rounded-lg p-4">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -266,8 +266,8 @@ function InventoryPage() {
         ))}
       </section>
 
-      <section aria-label="Product inventory" className="glass min-w-0 rounded-2xl p-4 sm:p-5">
-        <h3 className="font-display text-lg">Product inventory</h3>
+      <section aria-label="Product inventory" className="panel min-w-0 rounded-lg p-4 sm:p-5">
+        <h3 className="font-heading text-lg">Product inventory</h3>
         <p className="mb-4 mt-1 text-sm text-muted-foreground">
           Stock by SKU across all locations. Product images come from your primary catalog image.
         </p>
@@ -379,10 +379,10 @@ function InventoryPage() {
       </section>
 
       <div className="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="glass min-w-0 rounded-2xl p-4 sm:p-5" aria-label="Stock locations">
+        <section className="panel min-w-0 rounded-lg p-4 sm:p-5" aria-label="Stock locations">
           <div className="flex items-center gap-2">
             <Warehouse className="size-4 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-lg">Stock locations</h3>
+            <h3 className="font-heading text-lg">Stock locations</h3>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
             Available = on hand − reserved. Quarantine, incoming and in-transit units are counted
@@ -462,11 +462,11 @@ function InventoryPage() {
         {caps.manageLocations ? (
           <form
             onSubmit={(event) => void submitLocation(event)}
-            className="glass grid content-start gap-4 rounded-2xl p-4 sm:p-5"
+            className="panel grid content-start gap-4 rounded-lg p-4 sm:p-5"
             aria-label={editingId ? "Edit location" : "Add location"}
             noValidate
           >
-            <h3 className="font-display text-lg">{editingId ? "Edit location" : "Add location"}</h3>
+            <h3 className="font-heading text-lg">{editingId ? "Edit location" : "Add location"}</h3>
             <div className="grid gap-1.5">
               <Label htmlFor="location-name">Name</Label>
               <Input
@@ -547,8 +547,8 @@ function InventoryPage() {
             </div>
           </form>
         ) : (
-          <aside className="glass h-fit rounded-2xl p-4 text-sm text-muted-foreground sm:p-5">
-            <h3 className="font-display text-lg text-foreground">View only</h3>
+          <aside className="panel h-fit rounded-lg p-4 text-sm text-muted-foreground sm:p-5">
+            <h3 className="font-heading text-lg text-foreground">View only</h3>
             <p className="mt-1">
               {caps.moveStock
                 ? "You can move stock, but only the Owner or an Inventory Manager can add or change locations."
@@ -610,10 +610,10 @@ function ApiKeysSection({ canManage, timeZone }: { canManage: boolean; timeZone:
   }
 
   return (
-    <section className="glass rounded-2xl p-4 sm:p-5" aria-label="Connection keys">
+    <section className="panel rounded-lg p-4 sm:p-5" aria-label="Connection keys">
       <div className="flex items-center gap-2">
         <KeyRound className="size-4 text-primary" aria-hidden="true" />
-        <h3 className="font-display text-lg">Connection keys</h3>
+        <h3 className="font-heading text-lg">Connection keys</h3>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
         Keys let your storefront and order system talk to inventory. Only a fingerprint of each key
@@ -622,7 +622,7 @@ function ApiKeysSection({ canManage, timeZone }: { canManage: boolean; timeZone:
       </p>
 
       {issuedKey && (
-        <div role="status" className="mt-4 rounded-xl border border-primary/40 bg-primary/5 p-4">
+        <div role="status" className="mt-4 rounded-md border border-primary/40 bg-primary/5 p-4">
           <p className="text-sm font-semibold">Copy this key now. It will not be shown again.</p>
           <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
             <code className="min-w-0 break-all rounded-lg bg-card px-3 py-2 font-mono text-xs">
@@ -721,7 +721,7 @@ function ApiKeysSection({ canManage, timeZone }: { canManage: boolean; timeZone:
         {canManage ? (
           <form
             onSubmit={(event) => void submit(event)}
-            className="grid content-start gap-3 rounded-xl border p-4"
+            className="grid content-start gap-3 rounded-md border p-4"
             aria-label="Create connection key"
             noValidate
           >
@@ -759,7 +759,7 @@ function ApiKeysSection({ canManage, timeZone }: { canManage: boolean; timeZone:
             </Button>
           </form>
         ) : (
-          <p className="h-fit rounded-xl border p-4 text-sm text-muted-foreground">
+          <p className="h-fit rounded-md border p-4 text-sm text-muted-foreground">
             Only the Owner can create or revoke connection keys.
           </p>
         )}

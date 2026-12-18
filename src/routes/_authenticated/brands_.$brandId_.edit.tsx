@@ -34,8 +34,8 @@ export const Route = createFileRoute("/_authenticated/brands_/$brandId_/edit")({
   component: EditBrandPage,
   errorComponent: EditBrandError,
   notFoundComponent: () => (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Brand not found</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Brand not found</h2>
       <Button asChild className="mt-4" variant="outline">
         <Link to="/brands">Back to brands</Link>
       </Button>
@@ -45,8 +45,8 @@ export const Route = createFileRoute("/_authenticated/brands_/$brandId_/edit")({
 
 function EditBrandError({ error }: ErrorComponentProps) {
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">The brand could not be opened</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">The brand could not be opened</h2>
       <p className="mt-2 break-words text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>

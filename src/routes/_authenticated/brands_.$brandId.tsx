@@ -37,8 +37,8 @@ export const Route = createFileRoute("/_authenticated/brands_/$brandId")({
   component: BrandDetailsPage,
   errorComponent: BrandDetailsError,
   notFoundComponent: () => (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Brand not found</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Brand not found</h2>
       <Button asChild className="mt-4" variant="outline">
         <Link to="/brands">Back to brands</Link>
       </Button>
@@ -49,8 +49,8 @@ export const Route = createFileRoute("/_authenticated/brands_/$brandId")({
 function BrandDetailsError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">The brand could not be loaded</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">The brand could not be loaded</h2>
       <p className="mt-2 break-words text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>
@@ -89,7 +89,7 @@ function BrandDetailsPage() {
         </Button>
       </div>
 
-      <section className="glass overflow-hidden rounded-3xl">
+      <section className="panel overflow-hidden rounded-lg">
         <div className="grid md:grid-cols-[260px_minmax(0,1fr)]">
           <div className="grid place-items-center bg-muted/30 p-8">
             {brand.logo_url ? (
@@ -102,7 +102,7 @@ function BrandDetailsPage() {
                 className="max-h-48 max-w-full object-contain"
               />
             ) : (
-              <span className="grid size-32 place-items-center rounded-3xl border bg-primary/5 font-display text-5xl text-primary">
+              <span className="grid size-32 place-items-center rounded-lg border bg-primary/5 font-heading text-5xl text-primary">
                 {brand.name.slice(0, 2).toUpperCase()}
               </span>
             )}
@@ -118,7 +118,7 @@ function BrandDetailsPage() {
                 </Badge>
               )}
             </div>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl">{brand.name}</h2>
+            <h2 className="mt-4 font-heading text-3xl sm:text-4xl">{brand.name}</h2>
             <p className="mt-2 break-all text-sm text-muted-foreground">/{brand.slug}</p>
             <p className="mt-5 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
               {brand.description || "No brand description has been added."}
@@ -179,7 +179,7 @@ function BrandDetailsPage() {
             <CardTitle>Search appearance</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="rounded-xl border bg-muted/30 p-4">
+            <div className="rounded-md border bg-muted/30 p-4">
               <p className="text-lg text-primary">{brand.seo_title || brand.name}</p>
               <p className="my-1 break-all text-xs text-muted-foreground">
                 andressco.com/brand/{brand.slug}
@@ -210,7 +210,7 @@ function BrandDetailsPage() {
                   to="/products/$productId"
                   params={{ productId: product.id }}
                   key={product.id}
-                  className="flex items-center gap-4 rounded-xl border p-3 transition-colors hover:bg-muted/40"
+                  className="flex items-center gap-4 rounded-md border p-3 transition-colors hover:bg-muted/40"
                 >
                   {product.image_url ? (
                     <img

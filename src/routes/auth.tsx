@@ -72,9 +72,12 @@ function SignIn() {
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="glass w-full max-w-md rounded-3xl p-7 sm:p-9">
-        <p className="font-display text-2xl tracking-[0.32em]">ANDRESSCO</p>
-        <h1 className="mt-6 font-display text-2xl">Administrator sign-in</h1>
+      <div className="panel w-full max-w-md p-7 sm:p-10">
+        <p className="font-display text-2xl font-medium tracking-[0.3em] text-brand-maroon">
+          ANDRESSCO
+        </p>
+        <p className="eyebrow mt-2">Admin</p>
+        <h1 className="mt-8 font-heading text-xl">Administrator sign-in</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Access is by invitation only. Accounts are created by the store owner.
         </p>
@@ -88,7 +91,7 @@ function SignIn() {
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="h-11 bg-background/40"
+              className="h-10"
               required
             />
           </div>
@@ -100,19 +103,19 @@ function SignIn() {
               autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="h-11 bg-background/40"
+              className="h-10"
               required
             />
           </div>
           {error && (
             <p
               role="alert"
-              className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm"
+              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
             >
               {error}
             </p>
           )}
-          <Button type="submit" disabled={busy} className="bg-brand-gradient h-11 w-full text-base">
+          <Button type="submit" disabled={busy} className="h-10 w-full">
             {busy ? (
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
             ) : (

@@ -33,8 +33,8 @@ export const Route = createFileRoute("/_authenticated/categories_/$categoryId_/e
   component: EditCategoryPage,
   errorComponent: EditCategoryError,
   notFoundComponent: () => (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Category not found</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Category not found</h2>
       <Button asChild className="mt-4" variant="outline">
         <Link to="/categories">Back to categories</Link>
       </Button>
@@ -44,8 +44,8 @@ export const Route = createFileRoute("/_authenticated/categories_/$categoryId_/e
 
 function EditCategoryError({ error }: ErrorComponentProps) {
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">The category could not be opened</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">The category could not be opened</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>

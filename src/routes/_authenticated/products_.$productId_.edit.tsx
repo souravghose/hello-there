@@ -43,8 +43,8 @@ export const Route = createFileRoute("/_authenticated/products_/$productId_/edit
   component: EditProductPage,
   errorComponent: EditProductError,
   notFoundComponent: () => (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Product not found</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Product not found</h2>
       <Button asChild className="mt-4" variant="outline">
         <Link to="/products">Back to products</Link>
       </Button>
@@ -54,8 +54,8 @@ export const Route = createFileRoute("/_authenticated/products_/$productId_/edit
 
 function EditProductError({ error }: ErrorComponentProps) {
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">The product could not be opened</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">The product could not be opened</h2>
       <p className="mt-2 break-words text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>

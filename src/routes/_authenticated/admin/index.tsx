@@ -42,8 +42,8 @@ export const Route = createFileRoute("/_authenticated/admin/")({
 function OverviewError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">The overview could not be loaded</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">The overview could not be loaded</h2>
       <p className="mt-2 break-words text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>
@@ -74,14 +74,14 @@ function StatCard({
   tone?: "default" | "warning";
 }) {
   return (
-    <div className="glass rounded-2xl p-5">
+    <div className="panel rounded-lg p-5">
       <div className="flex items-start justify-between gap-3">
         <p className="min-w-0 text-sm text-muted-foreground">{label}</p>
         <span
           className={
             tone === "warning"
-              ? "flex size-9 shrink-0 items-center justify-center rounded-xl bg-warning/15 text-warning"
-              : "flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
+              ? "flex size-9 shrink-0 items-center justify-center rounded-md bg-warning/15 text-warning"
+              : "flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary"
           }
         >
           <Icon className="size-4" aria-hidden="true" />
@@ -134,13 +134,12 @@ function Overview() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <section className="glass relative overflow-hidden rounded-3xl p-6 sm:p-8">
-        <div className="bg-brand-gradient absolute inset-0 opacity-10" aria-hidden="true" />
+      <section className="panel relative overflow-hidden rounded-lg p-6 sm:p-8">
         <div className="relative">
           <p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">
             {store.store_name}
           </p>
-          <h2 className="mt-2 font-display text-2xl sm:text-3xl">
+          <h2 className="mt-2 font-heading text-2xl sm:text-3xl">
             Welcome back{admin.fullName ? `, ${admin.fullName}` : ""}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -192,8 +191,8 @@ function Overview() {
       </section>
 
       {seesOrders && (
-        <section className="glass rounded-2xl p-5 sm:p-6">
-          <h2 className="font-display text-lg">Recent orders</h2>
+        <section className="panel rounded-lg p-5 sm:p-6">
+          <h2 className="font-heading text-lg">Recent orders</h2>
           <Suspense
             fallback={
               <div className="mt-4 space-y-3">

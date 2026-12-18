@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   Table,
   TableBody,
@@ -110,7 +111,7 @@ function OrdersPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Commerce operations
           </p>
-          <h2 className="mt-1 font-display text-3xl">Orders Management</h2>
+          <h2 className="mt-1 font-heading text-3xl">Orders Management</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Track, process and manage your store orders.
           </p>
@@ -133,7 +134,7 @@ function OrdersPage() {
         {stats.map((stat) => (
           <button
             key={stat.label}
-            className="glass rounded-2xl p-4 text-left transition-colors hover:bg-secondary/50"
+            className="panel rounded-lg p-4 text-left transition-colors hover:bg-secondary/50"
             onClick={() => update({ status: stat.status })}
           >
             <div className="flex items-center justify-between gap-2">
@@ -147,7 +148,7 @@ function OrdersPage() {
           </button>
         ))}
         <button
-          className="glass col-span-2 rounded-2xl p-4 text-left xl:col-span-1"
+          className="panel col-span-2 rounded-lg p-4 text-left xl:col-span-1"
           onClick={() =>
             update({
               from: new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date()),
@@ -177,7 +178,7 @@ function OrdersPage() {
           </p>
         </button>
       </section>
-      <section className="glass min-w-0 rounded-2xl p-4 sm:p-5" aria-label="Orders listing">
+      <section className="panel min-w-0 rounded-lg p-4 sm:p-5" aria-label="Orders listing">
         <form onSubmit={search} className="mb-4 flex flex-wrap gap-2">
           <Input
             aria-label="Search orders"
@@ -191,9 +192,9 @@ function OrdersPage() {
         <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-6">
           <div>
             <Label htmlFor="order-status">Order status</Label>
-            <select
+            <NativeSelect
               id="order-status"
-              className="mt-1 h-10 w-full rounded-md border bg-background px-2 text-sm"
+              wrapperClassName="mt-1"
               value={filters.status}
               onChange={(e) => update({ status: e.target.value })}
             >
@@ -203,13 +204,13 @@ function OrdersPage() {
                   {humanize(s)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
           <div>
             <Label htmlFor="payment-status">Payment status</Label>
-            <select
+            <NativeSelect
               id="payment-status"
-              className="mt-1 h-10 w-full rounded-md border bg-background px-2 text-sm"
+              wrapperClassName="mt-1"
               value={filters.payment}
               onChange={(e) => update({ payment: e.target.value })}
             >
@@ -219,7 +220,7 @@ function OrdersPage() {
                   {humanize(s)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
           <div>
             <Label htmlFor="payment-method">Payment method</Label>
@@ -253,9 +254,9 @@ function OrdersPage() {
           </div>
           <div>
             <Label htmlFor="order-sort">Sort</Label>
-            <select
+            <NativeSelect
               id="order-sort"
-              className="mt-1 h-10 w-full rounded-md border bg-background px-2 text-sm"
+              wrapperClassName="mt-1"
               value={filters.sort}
               onChange={(e) => update({ sort: e.target.value })}
             >
@@ -263,7 +264,7 @@ function OrdersPage() {
               <option value="oldest">Oldest first</option>
               <option value="total_high">Highest total</option>
               <option value="total_low">Lowest total</option>
-            </select>
+            </NativeSelect>
           </div>
         </div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -413,9 +414,9 @@ function OrdersPage() {
             {Math.max(1, Math.ceil(data.total / filters.size))}
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <select
+            <NativeSelect
               aria-label="Orders per page"
-              className="h-9 rounded-md border bg-background px-2 text-sm"
+              className="w-auto"
               value={filters.size}
               onChange={(e) => update({ size: Number(e.target.value) })}
             >
@@ -424,7 +425,7 @@ function OrdersPage() {
                   {s} per page
                 </option>
               ))}
-            </select>
+            </NativeSelect>
             <Button
               variant="outline"
               size="sm"

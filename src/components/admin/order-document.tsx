@@ -20,12 +20,12 @@ export function OrderDocument({
 }) {
   return (
     <article
-      className="order-document rounded-xl border bg-background p-6 sm:p-10"
+      className="order-document rounded-md border bg-background p-6 sm:p-10"
       aria-label={packing ? "Packing slip document" : "Invoice document"}
     >
       <div className="flex justify-between gap-4 border-b pb-5">
         <div>
-          <h1 className="font-display text-2xl">{store.store_name}</h1>
+          <h1 className="font-heading text-2xl">{store.store_name}</h1>
           {[store.contact_address, store.contact_email, store.contact_phone]
             .filter(Boolean)
             .map((line) => (
@@ -35,7 +35,7 @@ export function OrderDocument({
             ))}
         </div>
         <div className="text-right">
-          <h2 className="font-display text-xl">{packing ? "Packing slip" : "Invoice"}</h2>
+          <h2 className="font-heading text-xl">{packing ? "Packing slip" : "Invoice"}</h2>
           <p className="mt-2 font-semibold">{order.order_number}</p>
           <p className="mt-1 text-xs">{formatDateTime(order.placed_at, store.timezone)}</p>
         </div>

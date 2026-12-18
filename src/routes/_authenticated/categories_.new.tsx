@@ -33,8 +33,8 @@ export const Route = createFileRoute("/_authenticated/categories_/new")({
 
 function CategoryEditorError({ error }: ErrorComponentProps) {
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">The category editor could not be loaded</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">The category editor could not be loaded</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         {error instanceof Error ? error.message : "Please try again."}
       </p>
@@ -47,8 +47,8 @@ function CategoryEditorError({ error }: ErrorComponentProps) {
 
 function CategoryUnavailable() {
   return (
-    <div className="glass mx-auto max-w-lg rounded-2xl p-6 text-center">
-      <h2 className="font-display text-xl">Category unavailable</h2>
+    <div className="panel mx-auto max-w-lg rounded-lg p-6 text-center">
+      <h2 className="font-heading text-xl">Category unavailable</h2>
       <Button asChild className="mt-4" variant="outline">
         <Link to="/categories">Back to categories</Link>
       </Button>

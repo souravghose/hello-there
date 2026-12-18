@@ -60,17 +60,15 @@ function AccessDenied() {
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="glass w-full max-w-md rounded-3xl p-7 text-center sm:p-9">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/20">
+      <div className="panel w-full max-w-md p-7 text-center sm:p-10">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-md bg-accent text-accent-foreground">
           <ShieldAlert className="size-6" aria-hidden="true" />
         </span>
-        <h1 className="mt-5 font-display text-2xl">{copy.title}</h1>
+        <h1 className="mt-5 font-heading text-xl">{copy.title}</h1>
         <p className="mt-3 text-sm text-muted-foreground">{copy.body}</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Button className="bg-brand-gradient" onClick={() => void navigate({ to: "/admin" })}>
-            Try again
-          </Button>
-          <Button variant="outline" className="bg-transparent" onClick={() => void signOut()}>
+          <Button onClick={() => void navigate({ to: "/admin" })}>Try again</Button>
+          <Button variant="outline" onClick={() => void signOut()}>
             Sign out
           </Button>
         </div>

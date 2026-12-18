@@ -189,7 +189,7 @@ export function CategoryEditor({
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
           Catalog structure
         </p>
-        <h2 className="mt-1 font-display text-3xl">
+        <h2 className="mt-1 font-heading text-3xl">
           {category ? "Edit category" : defaultParentId ? "Add subcategory" : "Add category"}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -197,7 +197,7 @@ export function CategoryEditor({
         </p>
       </header>
       <form onSubmit={submit} className="grid gap-5 lg:grid-cols-2">
-        <section className="glass grid content-start gap-4 rounded-2xl p-5 sm:p-6">
+        <section className="panel grid content-start gap-4 rounded-lg p-5 sm:p-6">
           <h3 className="font-serif text-lg">Basic information</h3>
           <Field label="Category name" error={errors.name?.[0]}>
             <Input
@@ -245,10 +245,10 @@ export function CategoryEditor({
             </Select>
           </Field>
         </section>
-        <section className="glass grid content-start gap-4 rounded-2xl p-5 sm:p-6">
+        <section className="panel grid content-start gap-4 rounded-lg p-5 sm:p-6">
           <h3 className="font-serif text-lg">Category image</h3>
           {form.image_url ? (
-            <div className="relative aspect-[16/8] overflow-hidden rounded-xl border bg-muted">
+            <div className="relative aspect-[16/8] overflow-hidden rounded-md border bg-muted">
               <img
                 src={form.image_url}
                 alt="Category preview"
@@ -269,7 +269,7 @@ export function CategoryEditor({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="grid aspect-[16/8] place-items-center rounded-xl border border-dashed bg-muted/30 text-muted-foreground"
+              className="grid aspect-[16/8] place-items-center rounded-md border border-dashed bg-muted/30 text-muted-foreground"
             >
               <span className="grid justify-items-center gap-2">
                 <ImagePlus />
@@ -306,7 +306,7 @@ export function CategoryEditor({
             </div>
           )}
         </section>
-        <section className="glass grid content-start gap-4 rounded-2xl p-5 sm:p-6">
+        <section className="panel grid content-start gap-4 rounded-lg p-5 sm:p-6">
           <h3 className="font-serif text-lg">Storefront settings</h3>
           <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
             <div>
@@ -343,7 +343,7 @@ export function CategoryEditor({
             />
           </Field>
         </section>
-        <section className="glass grid content-start gap-4 rounded-2xl p-5 sm:p-6">
+        <section className="panel grid content-start gap-4 rounded-lg p-5 sm:p-6">
           <h3 className="font-serif text-lg">Search appearance</h3>
           <Field label="SEO title" error={errors.seo_title?.[0]}>
             <Input

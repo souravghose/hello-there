@@ -60,7 +60,7 @@ function OrderDetails() {
       </Button>
       <div className="flex flex-col justify-between gap-4 sm:flex-row">
         <div>
-          <h2 className="font-display text-3xl">{order.order_number}</h2>
+          <h2 className="font-heading text-3xl">{order.order_number}</h2>
           <p className="my-2 text-sm text-muted-foreground">
             {formatDateTime(order.placed_at, "Asia/Dhaka")}
           </p>
@@ -85,8 +85,8 @@ function OrderDetails() {
       </div>
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
-          <section className="glass rounded-2xl p-5">
-            <h3 className="font-display text-xl">Order items</h3>
+          <section className="panel rounded-lg p-5">
+            <h3 className="font-heading text-xl">Order items</h3>
             <p className="mb-4 mt-1 text-xs text-muted-foreground">
               Purchase-time images and prices; current catalog prices are not used.
             </p>
@@ -128,8 +128,8 @@ function OrderDetails() {
             </Table>
           </section>
           <div className="grid gap-5 md:grid-cols-2">
-            <section className="glass rounded-2xl p-5">
-              <h3 className="font-display text-xl">Customer information</h3>
+            <section className="panel rounded-lg p-5">
+              <h3 className="font-heading text-xl">Customer information</h3>
               <p className="mt-3 font-medium">{order.customer_name ?? "Not recorded"}</p>
               <p className="mt-1 break-all text-sm">
                 {order.customer_email ?? "Email not recorded"}
@@ -141,8 +141,8 @@ function OrderDetails() {
                 </p>
               )}
             </section>
-            <section className="glass rounded-2xl p-5">
-              <h3 className="font-display text-xl">Shipping snapshot</h3>
+            <section className="panel rounded-lg p-5">
+              <h3 className="font-heading text-xl">Shipping snapshot</h3>
               <div className="mt-3 space-y-1 text-sm">
                 {shippingLines(order.shipping_address).length ? (
                   shippingLines(order.shipping_address).map((line, i) => <p key={i}>{line}</p>)
@@ -155,8 +155,8 @@ function OrderDetails() {
               </p>
             </section>
           </div>
-          <section className="glass rounded-2xl p-5" aria-label="Order timeline">
-            <h3 className="font-display text-xl">Timeline</h3>
+          <section className="panel rounded-lg p-5" aria-label="Order timeline">
+            <h3 className="font-heading text-xl">Timeline</h3>
             <ol className="mt-4 space-y-4 border-l border-primary/20 pl-5">
               {history.map((event) => (
                 <li key={event.id}>
@@ -179,8 +179,8 @@ function OrderDetails() {
               )}
             </ol>
           </section>
-          <section className="glass rounded-2xl p-5">
-            <h3 className="font-display text-xl">Admin notes</h3>
+          <section className="panel rounded-lg p-5">
+            <h3 className="font-heading text-xl">Admin notes</h3>
             <OrderNotes key={`${order.id}:${order.notes}`} id={order.id} notes={order.notes} />
             <p className="mt-3 text-xs text-muted-foreground">
               Visible to authorized order staff only. Notes are excluded from invoice and packing
@@ -189,8 +189,8 @@ function OrderDetails() {
           </section>
         </div>
         <aside className="min-w-0 space-y-5">
-          <section className="glass rounded-2xl p-5">
-            <h3 className="font-display text-xl">Financial summary</h3>
+          <section className="panel rounded-lg p-5">
+            <h3 className="font-heading text-xl">Financial summary</h3>
             <dl className="mt-4 space-y-3 text-sm">
               {[
                 ["Subtotal", order.subtotal],
@@ -212,7 +212,7 @@ function OrderDetails() {
               <OrderBadge value={order.payment_status} />
             </div>
           </section>
-          <section className="glass rounded-2xl p-5">
+          <section className="panel rounded-lg p-5">
             <ShieldCheck className="mb-3 size-5 text-primary" />
             <h3 className="font-medium">Protected operations</h3>
             <p className="mt-2 text-sm text-muted-foreground">

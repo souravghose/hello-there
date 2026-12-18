@@ -345,7 +345,7 @@ function CategoriesPage() {
           </Card>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-md border bg-card p-3">
         <div className="relative min-w-52 flex-1">
           <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
           <Input
@@ -403,7 +403,7 @@ function CategoriesPage() {
         )}
       </div>
       {selected.size > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/20 bg-accent/40 p-3">
+        <div className="flex flex-wrap items-center gap-2 rounded-md border border-primary/20 bg-accent/40 p-3">
           <span className="mr-2 text-sm font-medium">{selected.size} selected</span>
           <Button
             size="sm"
@@ -481,7 +481,7 @@ function CategoriesPage() {
           </CardContent>
         </Card>
       ) : (
-        <div className="overflow-hidden rounded-xl border bg-card">
+        <div className="overflow-hidden rounded-md border bg-card">
           <div className="hidden overflow-x-auto md:block">
             <Table className="min-w-[900px]">
               <TableHeader>
