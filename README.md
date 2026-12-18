@@ -1,4 +1,4 @@
-# Hello There
+# Doorstep Delight Days
 
 hi
 
@@ -6,7 +6,7 @@ This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d1008cb9-789c-4064-8c21-a40c088f7690).
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c136c285-fe2e-48d6-9dc7-7f579148d6c9).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.

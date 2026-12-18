@@ -1,0 +1,210 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-maroon: var(--brand-maroon);
+  --color-brand-burgundy: var(--brand-burgundy);
+  --color-brand-wine: var(--brand-wine);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-order-confirmed: oklch(0.48 0.18 255);
+  --color-order-processing: oklch(0.48 0.2 310);
+  --color-order-shipped: oklch(0.48 0.22 285);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Marcellus", "Manrope", serif;
+}
+
+/* ANDRESSCO is a single light theme: brand maroons on a warm off-white base. */
+:root {
+  color-scheme: light;
+  --radius: 0.875rem;
+  --brand-maroon: oklch(0.286 0.083 4.7); /* #4A1425 */
+  --brand-burgundy: oklch(0.349 0.107 2.7); /* #641B35 */
+  --brand-wine: oklch(0.456 0.13 5.8); /* #8F304C */
+  --background: oklch(0.982 0.006 10);
+  --foreground: oklch(0.22 0.04 4.7);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand-wine);
+  --primary-foreground: oklch(0.985 0.006 3.3);
+  --secondary: oklch(0.94 0.022 5);
+  --secondary-foreground: var(--brand-maroon);
+  --muted: oklch(0.955 0.01 8);
+  --muted-foreground: oklch(0.47 0.035 5);
+  --accent: oklch(0.93 0.03 5);
+  --accent-foreground: var(--brand-maroon);
+  --destructive: oklch(0.53 0.2 25);
+  --destructive-foreground: oklch(0.985 0.006 3.3);
+  --success: oklch(0.5 0.12 155);
+  --warning: oklch(0.56 0.12 70);
+  --border: oklch(0.286 0.083 4.7 / 14%);
+  --input: oklch(0.286 0.083 4.7 / 22%);
+  --ring: oklch(0.456 0.13 5.8);
+  --chart-1: var(--brand-wine);
+  --chart-2: oklch(0.62 0.14 5.8);
+  --chart-3: oklch(0.7 0.11 20);
+  --chart-4: oklch(0.68 0.13 70);
+  --chart-5: oklch(0.6 0.12 155);
+  --sidebar: oklch(0.992 0.004 10);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--brand-wine);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--brand-maroon);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(60rem 36rem at 105% -10%, oklch(0.456 0.13 5.8 / 12%), transparent 62%),
+      radial-gradient(48rem 30rem at -12% 108%, oklch(0.349 0.107 2.7 / 10%), transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Restrained glass: translucent fill, hairline border, controlled blur. */
+@utility glass {
+  background-image: linear-gradient(145deg, oklch(1 0 0 / 82%), oklch(1 0 0 / 60%));
+  border: 1px solid oklch(0.286 0.083 4.7 / 12%);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 40px -28px oklch(0.286 0.083 4.7 / 35%);
+}
+
+@utility glass-strong {
+  background-color: oklch(0.992 0.004 10 / 86%);
+  border: 1px solid oklch(0.286 0.083 4.7 / 12%);
+  backdrop-filter: blur(20px);
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--brand-wine),
+    var(--brand-burgundy) 55%,
+    var(--brand-maroon)
+  );
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body:has(.order-document) {
+    background: white;
+    color: black;
+  }
+  body:has(.order-document) * {
+    visibility: hidden;
+  }
+  body:has(.order-document) .order-print-root,
+  body:has(.order-document) .order-document,
+  body:has(.order-document) .order-document * {
+    visibility: visible;
+  }
+  .order-print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+  }
+  .order-document {
+    border: 0;
+    border-radius: 0;
+    background: white;
+    color: black;
+    break-after: page;
+    margin: 0 !important;
+  }
+  .order-document:last-child {
+    break-after: auto;
+  }
+  .order-document tr {
+    break-inside: avoid;
+  }
+  .order-document thead {
+    display: table-header-group;
+  }
+}

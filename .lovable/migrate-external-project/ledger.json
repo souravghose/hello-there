@@ -1,0 +1,10 @@
+[
+  {"capability":"code","source":"github souravghose/doorstep-delight-days@main","outcome":"copied unchanged (same Lovable TanStack Start stack)","status":"pending-verification","next_action":"build and tests"},
+  {"capability":"schema","source":"external Supabase ssygikauohcfsokfwihd","outcome":"preserved; same project already connected here, no changes applied","status":"verified","next_action":"none"},
+  {"capability":"records","source":"external Supabase ssygikauohcfsokfwihd","outcome":"stay in the owner's project; nothing to import","status":"verified","next_action":"none"},
+  {"capability":"auth identities","source":"Supabase Auth on the same project","outcome":"preserved (AGENTS.md: never move to Lovable Cloud)","status":"unverified","next_action":"owner signs in once in preview"},
+  {"capability":"authorization","source":"RLS in owner's database","outcome":"unchanged","status":"unverified","next_action":"signed-in check by owner"},
+  {"capability":"uploaded file bytes","source":"Supabase Storage on the same project","outcome":"unchanged","status":"unverified","next_action":"signed-in check by owner"},
+  {"capability":"migration history files","source":"supabase/migrations (10 files, already applied)","outcome":"not copied: platform-managed path; numbered copies kept in database/","status":"accepted","next_action":"none"},
+  {"capability":"secrets","source":".env in repo","outcome":"not copied; project's own connection values kept","status":"verified","next_action":"none"}
+]
