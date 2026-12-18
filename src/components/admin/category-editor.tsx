@@ -189,7 +189,7 @@ export function CategoryEditor({
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
           Catalog structure
         </p>
-        <h2 className="mt-1 font-heading text-3xl">
+        <h2 className="mt-1 font-heading text-2xl">
           {category ? "Edit category" : defaultParentId ? "Add subcategory" : "Add category"}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -198,7 +198,7 @@ export function CategoryEditor({
       </header>
       <form onSubmit={submit} className="grid gap-5 lg:grid-cols-2">
         <section className="panel grid content-start gap-4 rounded-lg p-5 sm:p-6">
-          <h3 className="font-serif text-lg">Basic information</h3>
+          <h3 className="font-heading text-lg">Basic information</h3>
           <Field label="Category name" error={errors.name?.[0]}>
             <Input
               value={form.name}
@@ -246,7 +246,7 @@ export function CategoryEditor({
           </Field>
         </section>
         <section className="panel grid content-start gap-4 rounded-lg p-5 sm:p-6">
-          <h3 className="font-serif text-lg">Category image</h3>
+          <h3 className="font-heading text-lg">Category image</h3>
           {form.image_url ? (
             <div className="relative aspect-[16/8] overflow-hidden rounded-md border bg-muted">
               <img
@@ -307,7 +307,7 @@ export function CategoryEditor({
           )}
         </section>
         <section className="panel grid content-start gap-4 rounded-lg p-5 sm:p-6">
-          <h3 className="font-serif text-lg">Storefront settings</h3>
+          <h3 className="font-heading text-lg">Storefront settings</h3>
           <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
             <div>
               <Label htmlFor="category-visible">Visible</Label>
@@ -344,7 +344,7 @@ export function CategoryEditor({
           </Field>
         </section>
         <section className="panel grid content-start gap-4 rounded-lg p-5 sm:p-6">
-          <h3 className="font-serif text-lg">Search appearance</h3>
+          <h3 className="font-heading text-lg">Search appearance</h3>
           <Field label="SEO title" error={errors.seo_title?.[0]}>
             <Input
               maxLength={60}

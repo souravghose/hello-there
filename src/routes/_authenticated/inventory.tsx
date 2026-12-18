@@ -235,7 +235,7 @@ function InventoryPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Stock control
           </p>
-          <h2 className="mt-1 font-heading text-3xl">
+          <h2 className="mt-1 font-heading text-2xl">
             Inventory<span className="text-primary">.</span>
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -409,8 +409,8 @@ function InventoryPage() {
                     <TableCell>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold">{location.name}</span>
-                        {location.is_default && <Badge>Default</Badge>}
-                        {!location.is_active && <Badge variant="outline">Off</Badge>}
+                        {location.is_default && <Badge variant="brand">Default</Badge>}
+                        {!location.is_active && <Badge variant="neutral">Off</Badge>}
                       </div>
                       <span className="font-mono text-xs text-muted-foreground">
                         {location.code}
@@ -697,9 +697,9 @@ function ApiKeysSection({ canManage, timeZone }: { canManage: boolean; timeZone:
                     </TableCell>
                     <TableCell>
                       {client.is_active ? (
-                        <Badge>Active</Badge>
+                        <Badge variant="success">Active</Badge>
                       ) : (
-                        <Badge variant="outline">Revoked</Badge>
+                        <Badge variant="neutral">Revoked</Badge>
                       )}
                     </TableCell>
                     {canManage && (

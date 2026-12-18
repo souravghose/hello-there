@@ -122,26 +122,15 @@ function ProductDetailsPage() {
           <div className="p-5 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
               <Badge
-                variant="outline"
-                className={cn(
-                  "capitalize",
-                  product.status === "published" && "border-success/30 bg-success/10 text-success",
-                )}
+                variant={product.status === "published" ? "success" : "neutral"}
+                className="capitalize"
               >
                 {product.status === "published" ? "Active" : product.status}
               </Badge>
-              {product.out_of_stock && (
-                <Badge variant="outline" className="border-destructive/25 text-destructive">
-                  Out of stock
-                </Badge>
-              )}
-              {product.low_stock && (
-                <Badge variant="outline" className="border-warning/30 bg-warning/10 text-warning">
-                  Low stock
-                </Badge>
-              )}
+              {product.out_of_stock && <Badge variant="danger">Out of stock</Badge>}
+              {product.low_stock && <Badge variant="warning">Low stock</Badge>}
             </div>
-            <h2 className="mt-4 font-heading text-3xl sm:text-4xl">{product.name}</h2>
+            <h2 className="mt-4 font-heading text-2xl sm:text-3xl">{product.name}</h2>
             <p className="mt-2 break-all text-sm text-muted-foreground">/{product.slug}</p>
             <div className="mt-5 flex flex-wrap items-baseline gap-3">
               <span className="text-2xl font-semibold">

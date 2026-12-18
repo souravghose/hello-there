@@ -109,7 +109,7 @@ function BrandDetailsPage() {
           </div>
           <div className="p-6 sm:p-8">
             <div className="flex flex-wrap gap-2">
-              <Badge variant={brand.is_active ? "default" : "secondary"}>
+              <Badge variant={brand.is_active ? "success" : "neutral"}>
                 {brand.is_active ? "Active" : "Hidden"}
               </Badge>
               {brand.is_featured && (
@@ -118,7 +118,7 @@ function BrandDetailsPage() {
                 </Badge>
               )}
             </div>
-            <h2 className="mt-4 font-heading text-3xl sm:text-4xl">{brand.name}</h2>
+            <h2 className="mt-4 font-heading text-2xl sm:text-3xl">{brand.name}</h2>
             <p className="mt-2 break-all text-sm text-muted-foreground">/{brand.slug}</p>
             <p className="mt-5 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
               {brand.description || "No brand description has been added."}

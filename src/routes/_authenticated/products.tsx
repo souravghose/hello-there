@@ -134,26 +134,11 @@ function ProductsError({ error, reset }: ErrorComponentProps) {
 }
 
 function StatusBadge({ product }: { product: CatalogProduct }) {
-  if (product.out_of_stock)
-    return (
-      <Badge variant="outline" className="border-destructive/25 bg-destructive/5 text-destructive">
-        Out of stock
-      </Badge>
-    );
-  if (product.low_stock)
-    return (
-      <Badge variant="outline" className="border-warning/30 bg-warning/10 text-warning">
-        Low stock
-      </Badge>
-    );
-  if (product.status === "published")
-    return (
-      <Badge variant="outline" className="border-success/25 bg-success/10 text-success">
-        Active
-      </Badge>
-    );
+  if (product.out_of_stock) return <Badge variant="danger">Out of stock</Badge>;
+  if (product.low_stock) return <Badge variant="warning">Low stock</Badge>;
+  if (product.status === "published") return <Badge variant="success">Active</Badge>;
   return (
-    <Badge variant="outline" className="capitalize text-muted-foreground">
+    <Badge variant="neutral" className="capitalize">
       {product.status}
     </Badge>
   );
@@ -369,7 +354,7 @@ function ProductsPage() {
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Catalog</p>
-          <h2 className="mt-1 font-heading text-3xl">
+          <h2 className="mt-1 font-heading text-2xl">
             Products<span className="text-primary">.</span>
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

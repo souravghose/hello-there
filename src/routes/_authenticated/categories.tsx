@@ -318,7 +318,7 @@ function CategoriesPage() {
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Catalog structure
           </p>
-          <h1 className="font-serif text-3xl font-semibold">Categories</h1>
+          <h1 className="font-heading text-2xl">Categories</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Build a clear hierarchy while keeping every product assignment safe.
           </p>
@@ -340,7 +340,7 @@ function CategoriesPage() {
           <Card key={String(label)}>
             <CardContent className="p-5">
               <p className="text-xs text-muted-foreground">{label}</p>
-              <p className="mt-2 font-serif text-3xl">{stats.isLoading ? "—" : (value ?? 0)}</p>
+              <p className="mt-2 font-heading text-2xl">{stats.isLoading ? "—" : (value ?? 0)}</p>
             </CardContent>
           </Card>
         ))}
@@ -586,9 +586,9 @@ function CategoriesPage() {
                         <Badge
                           variant={
                             category.archived_at
-                              ? "secondary"
+                              ? "neutral"
                               : category.is_active
-                                ? "default"
+                                ? "success"
                                 : "outline"
                           }
                         >
@@ -637,7 +637,7 @@ function CategoriesPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge
-                    variant={category.is_active && !category.archived_at ? "default" : "secondary"}
+                    variant={category.is_active && !category.archived_at ? "success" : "neutral"}
                   >
                     {category.archived_at ? "Archived" : category.is_active ? "Visible" : "Hidden"}
                   </Badge>

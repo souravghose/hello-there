@@ -111,7 +111,7 @@ function OrdersPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Commerce operations
           </p>
-          <h2 className="mt-1 font-heading text-3xl">Orders Management</h2>
+          <h2 className="mt-1 font-heading text-2xl">Orders Management</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Track, process and manage your store orders.
           </p>

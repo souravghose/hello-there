@@ -366,7 +366,7 @@ function BrandsPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Catalog identity
           </p>
-          <h2 className="mt-1 font-heading text-3xl">
+          <h2 className="mt-1 font-heading text-2xl">
             Brands<span className="text-primary">.</span>
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -672,7 +672,7 @@ function BrandsPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={brand.is_active ? "default" : "secondary"}>
+                        <Badge variant={brand.is_active ? "success" : "neutral"}>
                           {brand.is_active ? "Active" : "Hidden"}
                         </Badge>
                       </TableCell>
@@ -704,7 +704,7 @@ function BrandsPage() {
                       </Link>
                       <p className="truncate text-xs text-muted-foreground">/{brand.slug}</p>
                       <div className="mt-2 flex flex-wrap gap-2">
-                        <Badge variant={brand.is_active ? "default" : "secondary"}>
+                        <Badge variant={brand.is_active ? "success" : "neutral"}>
                           {brand.is_active ? "Active" : "Hidden"}
                         </Badge>
                         {brand.is_featured && <Badge variant="outline">Featured</Badge>}

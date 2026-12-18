@@ -165,7 +165,7 @@ function EditorSection({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-lg border bg-card/70 p-4 sm:p-5">
+    <section className="rounded-lg border bg-card p-4 sm:p-5">
       <div className="mb-5 flex items-start gap-3">
         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
           {number}
@@ -465,7 +465,7 @@ export function ProductEditor({
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Catalog</p>
-          <h2 className="mt-1 font-heading text-3xl">
+          <h2 className="mt-1 font-heading text-2xl">
             {duplicate ? "Duplicate product" : editingExisting ? "Edit product" : "Add product"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

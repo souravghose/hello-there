@@ -60,7 +60,7 @@ function OrderDetails() {
       </Button>
       <div className="flex flex-col justify-between gap-4 sm:flex-row">
         <div>
-          <h2 className="font-heading text-3xl">{order.order_number}</h2>
+          <h2 className="font-heading text-2xl">{order.order_number}</h2>
           <p className="my-2 text-sm text-muted-foreground">
             {formatDateTime(order.placed_at, "Asia/Dhaka")}
           </p>

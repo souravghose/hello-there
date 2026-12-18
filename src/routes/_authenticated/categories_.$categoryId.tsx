@@ -115,7 +115,7 @@ function CategoryDetailsPage() {
                 ? `${category.parent_name} / Subcategory`
                 : "Top-level category"}
             </p>
-            <h1 className="font-serif text-3xl">{category.name}</h1>
+            <h1 className="font-heading text-2xl">{category.name}</h1>
             <p className="mt-2 text-sm text-muted-foreground">/{category.slug}</p>
           </div>
           <div className="flex gap-2">
@@ -151,7 +151,7 @@ function CategoryDetailsPage() {
             <div className="flex flex-wrap gap-2">
               <Badge
                 variant={
-                  category.archived_at ? "secondary" : category.is_active ? "default" : "outline"
+                  category.archived_at ? "neutral" : category.is_active ? "success" : "outline"
                 }
               >
                 {category.archived_at ? "Archived" : category.is_active ? "Visible" : "Hidden"}
@@ -264,9 +264,7 @@ function CategoryDetailsPage() {
                         {child.product_count} products · order {child.sort_order}
                       </p>
                     </div>
-                    <Badge
-                      variant={child.is_active && !child.archived_at ? "default" : "secondary"}
-                    >
+                    <Badge variant={child.is_active && !child.archived_at ? "success" : "neutral"}>
                       {child.archived_at ? "Archived" : child.is_active ? "Visible" : "Hidden"}
                     </Badge>
                     <Button

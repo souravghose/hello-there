@@ -239,7 +239,7 @@ export function BrandEditor({
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             Catalog identity
           </p>
-          <h2 className="mt-1 font-heading text-3xl">{brand ? "Edit brand" : "Add brand"}</h2>
+          <h2 className="mt-1 font-heading text-2xl">{brand ? "Edit brand" : "Add brand"}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Manage the brand identity and its connection to your product catalog.
           </p>
